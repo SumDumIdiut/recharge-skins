@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace RechargeCustomSkins
+namespace Recharge.Skinmod
 {
     // Audio.PlayAudio() spawns a fresh AudioSource per call and cleans it up
     // afterward, so footstep/landing/tired sounds already layer naturally -
@@ -40,6 +40,7 @@ namespace RechargeCustomSkins
             source.pitch = pitch;
             source.volume = volume;
             source.spatialBlend = 0f;
+            Recharge.ModApi.GameAudio.RouteSfx(source);
             source.Play();
             Object.Destroy(go, clip.length / Mathf.Max(0.01f, pitch) + 0.1f);
         }

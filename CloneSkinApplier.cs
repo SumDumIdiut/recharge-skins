@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-namespace RechargeCustomSkins
+namespace Recharge.Skinmod
 {
     internal static class CloneSkinApplier
     {

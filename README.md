@@ -1,8 +1,27 @@
 # recharge-skins (Skinmod)
 
-Player reskin mod for *IGTAP*: pick skins from the in-game Skinmod panel, with per-skin custom sound effects. Ghosts and clones (replays, multiplayer players) are reskinned too, without touching save data.
+Custom player skins for IGTAP, as a [Recharge](https://github.com/SumDumIdiut/recharge) mod (id `recharge.customskins`).
 
-Part of [Recharge](https://github.com/SumDumIdiut/recharge): the app pulls this repo into its mods folder and `build-loader.ps1 -ModsDir` compiles it against the game's `Managed` folder.
+- Player sprites (sprite sheets, grid sheets, `.kra` / `.ora` layered files), with per-skin sound effects.
+- Dash and double-jump indicators.
+- Ghosts and clones (replays, multiplayer players) are reskinned too, without touching save data.
+- Pick a skin in the Recharge app or from the pause menu (**Mods → Skinmod**); it applies live.
+
+Skinmod ships with Recharge: the app installs it with its loader. It was built into Recharge's loader until loader 1.1.0
+and is its own mod again since then. Skins and the chosen skin stay where they always were:
+`Recharge/Mods/recharge.customskins/data/`.
+
+## Building
+
+The project references the game's own Unity DLLs and Recharge's DLLs in place; nothing is copied into the build.
+
+```
+dotnet build -c Release
+```
+
+By default both come from the game's `IGTAPfullGame_Data/Managed` folder (Recharge's loader installs its DLLs there).
+Override with `-p:GameManagedDir=<Managed folder>` and `-p:RechargeDir=<folder with Recharge.*.dll>`.
+It needs loader 1.1.0 or newer. A release is `RechargeSkinmod.dll` + `mod.json`, zipped together.
 
 ## Indicator art
 
@@ -14,3 +33,7 @@ A skin folder can also hold optional art for the dash and double-jump indicators
 Both are scaled to cover the same area as the vanilla sprite, and are never taken as the skin's own player image (which is the first other image in the folder).
 
 `templates/skin-template/` is a complete, ready-made skin folder holding everything vanilla: `skin-template.png` (the player sheet, all 6 animation rows), `dash.png`, `doublejump.png`, and `sounds/` with the default `BigJump`, `Dash`, `AirJump`, `Death`, `MetalSlide`, `GrassSlide`, `MetalFootstep`, `GrassFootstep`, `MetalLand` and `Tired` sounds. Copy the folder into your skins folder, rename it, and edit whatever you like - anything you leave alone stays vanilla. Sounds with several vanilla variants (jump, footsteps) hold the first variant, and there's no `SmallJump.wav` because the game has no small-jump sound to export.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using UnityEngine;
 
-namespace RechargeCustomSkins
+namespace Recharge.Skinmod
 {
     // Shared by SkinAudioApplier and GlobalAudioApplier - resolves a slot
     // name to a matching audio file inside a skin's sfx folder.

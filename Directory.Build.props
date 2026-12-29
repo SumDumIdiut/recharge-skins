@@ -1,0 +1,12 @@
+<Project>
+  <!-- Standalone mod repository: its own build settings, nothing inherited from a parent folder. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <!-- Debug info inside the DLL: crash logs from players get file and line numbers, and there is no .pdb to ship. -->
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

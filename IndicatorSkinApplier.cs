@@ -2,10 +2,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using Recharge.Loader.Core.Skins;
 using Recharge.ModApi;
 using UnityEngine;
 
-namespace RechargeCustomSkins
+namespace Recharge.Skinmod
 {
     // Skins the dash / double-jump indicators floating by the player from an
     // optional dash.png / doublejump.png in the skin folder.
@@ -23,9 +24,8 @@ namespace RechargeCustomSkins
     // as a static Front dot and the Back one is hidden.
     internal static class IndicatorSkinApplier
     {
-        private const int FrontFrames = 7;
-        private const int DashCols = 12;
-        private const int DashRows = 1;
+        private const int DashCols = SkinGrid.DashCols;
+        private const int DashRows = SkinGrid.DashRows;
         private static readonly Regex DashSpriteName = new Regex("^dash_indicator_(front|back)_(\\d+)$");
 
         private static readonly FieldInfo DashField = Reflect.FieldOf<PlayerAbilityIndicatorController>("dashIndicators");
@@ -187,8 +187,8 @@ namespace RechargeCustomSkins
                 var m = DashSpriteName.Match(vanilla.name);
                 if (!m.Success) return null;
                 int frame = int.Parse(m.Groups[2].Value);
-                int col = m.Groups[1].Value == "front" ? frame : FrontFrames + frame;
-                return col < DashCols ? CellSprite(art, col, vanilla) : null;
+                int col = SkinGrid.DashColumn(m.Groups[1].Value == "back", frame);
+                return col >= 0 ? CellSprite(art, col, vanilla) : null;
             }
 
             if (isDash && t.IsBack) return null;
@@ -200,8 +200,7 @@ namespace RechargeCustomSkins
         {
             if (art.Cells.TryGetValue((0, col), out var cached)) return cached;
 
-            int x = GridSheet.Gutter + col * (art.CellW + GridSheet.Gutter);
-            int yFromBottom = GridSheet.Gutter;
+            SkinGrid.CellOrigin(0, col, SkinGrid.DashRows, art.CellW, art.CellH, out int x, out int yFromBottom);
             var cell = new Texture2D(art.CellW, art.CellH, TextureFormat.RGBA32, false);
             cell.SetPixels(art.Texture.GetPixels(x, yFromBottom, art.CellW, art.CellH));
             cell.Apply();

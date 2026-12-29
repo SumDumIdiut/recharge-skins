@@ -1,54 +1,34 @@
+using Recharge.Loader.Core.Skins;
 using UnityEngine;
 
-namespace RechargeCustomSkins
+namespace Recharge.Skinmod
 {
-    // Detects the magenta-guide-line grid every skin sheet template is drawn
-    // on: a 2px gutter around and between cells, guide lines in GridLineColor.
+    // Unity adapter over the Unity-free grid maths in Recharge.Loader.Core.Skins.SkinGrid
+    // (SkinMod's GridSheet): the magenta-guide-line grid every skin sheet template is drawn on.
     internal static class GridSheet
     {
-        public const int Gutter = 2;
-
-        private static readonly Color32 GridLineColor = new Color32(255, 0, 220, 255);
-        private const int GridLineSearchRadius = 3;
-        private const int GridLineColorTolerance = 60;
+        public const int Gutter = SkinGrid.Gutter;
 
         // Tolerant of resize/recompress blur - not an exact pixel match.
         public static bool LooksLikeGrid(Texture2D tex, int cols, int rows, out int cellW, out int cellH)
         {
-            cellW = (tex.width - Gutter) / cols - Gutter;
-            cellH = (tex.height - Gutter) / rows - Gutter;
-            if (cellW <= 0 || cellH <= 0) return false;
-
-            var pixels = tex.GetPixels32();
-            int w = tex.width, h = tex.height;
-            if (!HasGridLineNear(pixels, w, h, 0, 0)) return false;
-            if (!HasGridLineNear(pixels, w, h, 0, h - 1)) return false;
-            if (cols > 1)
-            {
-                int xDivider = Gutter + cellW;
-                if (xDivider >= w || !HasGridLineNear(pixels, w, h, xDivider, 0)) return false;
-            }
-            return true;
+            if (!SkinGrid.TryCellSize(tex.width, tex.height, cols, rows, out cellW, out cellH)) return false;
+            return SkinGrid.LooksLikeGrid(ToBytes(tex.GetPixels32()), tex.width, tex.height, cols, rows, out cellW, out cellH);
         }
 
-        private static bool HasGridLineNear(Color32[] pixels, int w, int h, int x, int y)
+        public static bool IsGridLineColor(Color32 c) => SkinGrid.IsGridLineColor(c.r, c.g, c.b, c.a);
+
+        public static byte[] ToBytes(Color32[] pixels)
         {
-            for (int dy = -GridLineSearchRadius; dy <= GridLineSearchRadius; dy++)
+            var bytes = new byte[pixels.Length * 4];
+            for (int i = 0; i < pixels.Length; i++)
             {
-                int sy = y + dy;
-                if (sy < 0 || sy >= h) continue;
-                for (int dx = -GridLineSearchRadius; dx <= GridLineSearchRadius; dx++)
-                {
-                    int sx = x + dx;
-                    if (sx < 0 || sx >= w) continue;
-                    if (IsGridLineColor(pixels[sy * w + sx])) return true;
-                }
+                bytes[i * 4] = pixels[i].r;
+                bytes[i * 4 + 1] = pixels[i].g;
+                bytes[i * 4 + 2] = pixels[i].b;
+                bytes[i * 4 + 3] = pixels[i].a;
             }
-            return false;
+            return bytes;
         }
-
-        public static bool IsGridLineColor(Color32 c) =>
-            System.Math.Abs(c.r - GridLineColor.r) + System.Math.Abs(c.g - GridLineColor.g) + System.Math.Abs(c.b - GridLineColor.b) <= GridLineColorTolerance
-            && c.a > 200;
     }
 }

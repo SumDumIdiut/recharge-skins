@@ -2,10 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Recharge.Loader.Core.Skins;
 using Recharge.ModApi;
 using UnityEngine;
 
-namespace RechargeCustomSkins
+namespace Recharge.Skinmod
 {
     // Describes the live, per-frame layout of the animations a skin sheet can
     // cover. Row set/order is fixed (SupportedRowClipNames) so it always
@@ -23,7 +24,7 @@ namespace RechargeCustomSkins
     {
         // Must match the static skin-template.png's row order/set (built from
         // Downloads/Character, which doesn't have mantle/chinStanding/Die).
-        public static readonly string[] SupportedRowClipNames = { "Idle", "run", "Fall", "Jump", "wallPose", "Dash" };
+        public static readonly string[] SupportedRowClipNames = SkinGrid.SupportedRowClipNames;
 
         // Sampling every clip's every frame back-to-back in one synchronous
         // call is a real allocation burst (Object.Instantiate + dozens of

@@ -1,4 +1,4 @@
-namespace RechargeCustomSkins
+namespace Recharge.Skinmod
 {
     internal struct PlayerSoundSlot
     {

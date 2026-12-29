@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Skinmod: custom player sprites, dash / double-jump indicators and sounds for IGTAP, as a Recharge mod (bundled with Recharge). Split out of RechargeLoader at loader 1.1.0.
+       Unity and IGTAP come from the game's own DLLs and Recharge's from the installed loader (both referenced in place, never copied).
+       Build: dotnet build -c Release [-p:GameManagedDir=<game>/IGTAPfullGame_Data/Managed] [-p:RechargeDir=<folder with the Recharge.*.dll files>] -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>RechargeSkinmod</AssemblyName>
+    <RootNamespace>Recharge.Skinmod</RootNamespace>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/IGTAP an Incremental Game That's Also a Platformer/IGTAPfullGame_Data/Managed</GameManagedDir>
+    <!-- The loader installs its Recharge.*.dll files into the game's Managed folder; point RechargeDir at a loader build to compile against that instead. -->
+    <RechargeDir Condition="'$(RechargeDir)' == ''">$(GameManagedDir)</RechargeDir>
+    <HasGame Condition="Exists('$(GameManagedDir)/UnityEngine.CoreModule.dll')">true</HasGame>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Recharge.Loader.Core"><HintPath>$(RechargeDir)/Recharge.Loader.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Recharge.ModApi"><HintPath>$(RechargeDir)/Recharge.ModApi.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Recharge.Core"><HintPath>$(RechargeDir)/Recharge.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Recharge.Link"><HintPath>$(RechargeDir)/Recharge.Link.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(HasGame)' == 'true'">
+    <Reference Include="UnityEngine"><HintPath>$(GameManagedDir)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(GameManagedDir)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameManagedDir)/UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(GameManagedDir)/UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule"><HintPath>$(GameManagedDir)/UnityEngine.UnityWebRequestAudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(GameManagedDir)/UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(GameManagedDir)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(GameManagedDir)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManagedDir)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.Physics2DModule"><HintPath>$(GameManagedDir)/UnityEngine.Physics2DModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(GameManagedDir)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Localization"><HintPath>$(GameManagedDir)/Unity.Localization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(GameManagedDir)/Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameManagedDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(HasGame)' != 'true'">
+    <Compile Remove="**/*.cs" />
+  </ItemGroup>
+</Project>

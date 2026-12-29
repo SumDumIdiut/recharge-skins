@@ -6,7 +6,7 @@ using Recharge.ModApi;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace RechargeCustomSkins
+namespace Recharge.Skinmod
 {
     // Same idea as SkinAudioApplier, but for the four player sounds that
     // live in the shared Audio singleton's private audioLibrary array (see
